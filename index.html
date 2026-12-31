@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muse 备份口令</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1b2a4a;
+      --muted: #5d6b86;
+      --blue: #1f6feb;
+      --line: rgba(120, 150, 190, 0.28);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background-color: #f4f7fb;
+      background-image:
+        linear-gradient(rgba(150, 176, 210, 0.22) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(150, 176, 210, 0.22) 1px, transparent 1px);
+      background-size: 28px 28px;
+      line-height: 1.65;
+    }
+    main { width: min(760px, 100%); margin: 0 auto; padding: 22px 16px 40px; }
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 168px;
+      gap: 8px;
+      align-items: end;
+      min-height: 210px;
+      margin-bottom: 18px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.86);
+      border: 1px solid #d5e2f2;
+      border-radius: 999px;
+      padding: 6px 14px 6px 10px;
+      color: #2b6cb0;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      font-size: 14px;
+      box-shadow: 0 6px 16px rgba(70, 110, 160, 0.08);
+    }
+    .badge img { width: 28px; height: 20px; object-fit: contain; }
+    h1 {
+      margin: 14px 0 8px;
+      font-size: clamp(32px, 8vw, 46px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    .lead { margin: 0; color: var(--muted); font-size: 16px; max-width: 28em; }
+    .muse {
+      width: 168px;
+      height: auto;
+      justify-self: end;
+      filter: drop-shadow(0 14px 18px rgba(60, 70, 90, 0.16));
+    }
+    section {
+      background: rgba(255,255,255,0.94);
+      border: 1px solid rgba(255,255,255,0.9);
+      border-radius: 22px;
+      padding: 18px 16px 16px;
+      margin: 0 0 16px;
+      box-shadow: 0 16px 36px rgba(48, 74, 110, 0.08);
+    }
+    .head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    h2 { font-size: 18px; margin: 0; }
+    .tag {
+      flex: none;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .tag.now { background: #e7f1ff; color: #1f6feb; }
+    .tag.later { background: #efe8ff; color: #6d4bd1; }
+    pre {
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: #f6f8fb;
+      border: 1px solid #e6edf5;
+      border-radius: 16px;
+      padding: 14px 14px;
+      margin: 0 0 14px;
+      font-family: inherit;
+      font-size: 16px;
+      color: #24324d;
+    }
+    button {
+      appearance: none;
+      border: 0;
+      width: 100%;
+      background: linear-gradient(180deg, #3b82f6, #1d4ed8);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 700;
+      border-radius: 14px;
+      padding: 13px 16px;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(29, 78, 216, 0.22);
+    }
+    button.done { background: linear-gradient(180deg, #14b8a6, #0f766e); box-shadow: none; }
+    .note { color: #66758d; font-size: 14px; margin: 10px 0 0; }
+    footer {
+      display: flex;
+      justify-content: flex-end;
+      color: #6d7c93;
+      font-size: 14px;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+    @media (max-width: 520px) {
+      .hero { grid-template-columns: 1fr 118px; min-height: 168px; }
+      .muse { width: 118px; }
+      h1 { font-size: 32px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <div>
+        <div class="badge"><img src="muse-logo.png" alt="">MUSE 应急准备</div>
+        <h1>Muse 备份口令</h1>
+        <p class="lead">点按钮就能复制，不行就长按文字。</p>
+      </div>
+      <img class="muse" src="muse.png" alt="戴墨镜的 Muse">
+    </header>
+
+    <section>
+      <div class="head">
+        <h2>现在发给你的 Muse</h2>
+        <span class="tag now">先备份</span>
+      </div>
+      <pre id="backup">现在把我的人设、规则、身份、记忆、偏好、技能、定时任务、Feed 提示词、旁聊记忆和工作区打成一个 zip 迁移包，并写一份导入说明。
+zip 发给我，我下载到本地，同时存一份到谷歌云盘。
+以后每天自动再备份一次，存到谷歌云盘，并在聊天里告诉我。
+不要打包密码、密钥、Cookie、Token 和登录凭据。打完检查一遍，有这些就拿掉再打包，然后告诉我存在哪、缺了什么。
+需要我登录或授权云盘时叫我。</pre>
+      <button type="button" data-target="backup">一键复制备份口令</button>
+    </section>
+
+    <section>
+      <div class="head">
+        <h2>恢复时发给新的 Muse 或别的 AI</h2>
+        <span class="tag later">再恢复</span>
+      </div>
+      <pre id="restore">这是我之前 Muse 的备份。先读导入说明，再读记忆和规则。
+如果你是 Muse，按导入说明把文件写回对应位置。如果不是，就按里面的偏好、项目进度和做事规矩接着干，不要改你现在的文件路径。
+不要覆盖你现在已有的内容，不要运行旧脚本，不要付款。
+做完告诉我接上了哪些，哪些没接上，并复述你记住的名字、称呼和重要规则。</pre>
+      <button type="button" data-target="restore">一键复制恢复口令</button>
+      <p class="note">恢复前，把 zip 和导出的聊天存档一起发过去。</p>
+    </section>
+
+    <footer>X @shimis_88</footer>
+  </main>
+  <script>
+    function fallbackCopy(text) {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.left = "-9999px";
+      document.body.appendChild(area);
+      area.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(area);
+      return ok;
+    }
+    document.querySelectorAll("button[data-target]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const text = document.getElementById(btn.dataset.target).innerText;
+        let ok = false;
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+            ok = true;
+          }
+        } catch (e) { ok = false; }
+        if (!ok) ok = fallbackCopy(text);
+        const old = btn.textContent;
+        btn.textContent = ok ? "已复制" : "请长按上方文字复制";
+        btn.classList.toggle("done", ok);
+        setTimeout(() => {
+          btn.textContent = old;
+          btn.classList.remove("done");
+        }, 1800);
+      });
+    });
+  </script>
+</body>
+</html>
